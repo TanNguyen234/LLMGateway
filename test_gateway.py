@@ -4,7 +4,7 @@ import json
 
 # Configuration
 GATEWAY_URL = os.environ.get("GATEWAY_URL", "http://localhost:8000")
-LITELLM_MASTER_KEY = os.environ.get("LITELLM_MASTER_KEY", "sk-omnigate-2026-xyz")
+LITELLM_MASTER_KEY = os.environ.get("LITELLM_MASTER_KEY", "sk-pVjJmquehnokx0Vps")
 
 def test_health():
     """Verify LiteLLM health endpoint."""
