@@ -1,2 +1,5 @@
 prometheus-client>=0.20.0
 requests>=2.31.0
+litellm[proxy]==1.49.0
+langfuse==2.59.7
+python-dotenv>=1.0.0

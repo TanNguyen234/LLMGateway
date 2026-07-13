@@ -1,21 +1,15 @@
+# Sử dụng base image Python tối giản
 FROM python:3.11-slim
 
+# Thiết lập thư mục làm việc
 WORKDIR /app
 
-# Install system dependencies if any are needed (none required for LiteLLM usually)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    && rm -rf /var/lib/apt/lists/*
-
-# Copy requirements and install dependencies
+# Copy các file cần thiết vào container
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt litellm[proxy]
-
-# Copy configuration
 COPY config.yaml .
 
-# Expose port
-EXPOSE 8000
+# Cài đặt LiteLLM
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Run LiteLLM proxy
-CMD ["litellm", "--config", "config.yaml", "--port", "8000"]
+# Lệnh khởi chạy: Sử dụng biến môi trường $PORT của Render, nếu không có thì mặc định dùng 8000
+CMD ["sh", "-c", "litellm --config config.yaml --port ${PORT:-8000} --host 0.0.0.0"]
