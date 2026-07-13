@@ -1,10 +1,19 @@
 import os
 import requests
 import json
+from dotenv import load_dotenv
+
+# Load local environment variables from .env if present
+load_dotenv()
 
 # Configuration
 GATEWAY_URL = os.environ.get("GATEWAY_URL", "http://localhost:8000")
-LITELLM_MASTER_KEY = os.environ.get("LITELLM_MASTER_KEY", "sk-pVjJmquehnokx0Vps")
+LITELLM_MASTER_KEY = os.environ.get("LITELLM_MASTER_KEY")
+
+if not LITELLM_MASTER_KEY:
+    print("ERROR: LITELLM_MASTER_KEY is not set in environment or .env file.")
+    exit(1)
+
 
 def test_health():
     """Verify LiteLLM health endpoint."""
