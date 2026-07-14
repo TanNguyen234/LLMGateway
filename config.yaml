@@ -19,7 +19,17 @@ model_list:
       input_cost_per_token: 0.000000075
       output_cost_per_token: 0.00000030
 
-  # 3. Tertiary Chat Model (Fallback 2 - OpenRouter Free)
+  # 3. NVIDIA NIM Chat Model (Fallback 2)
+  - model_name: legal-core-model
+    litellm_params:
+      model: nvidia_nim/meta/llama-3.3-70b-instruct
+      api_key: "os.environ/NVIDIA_API_KEY"
+      rpm: 15
+    model_info:
+      input_cost_per_token: 0.00000059
+      output_cost_per_token: 0.00000079
+
+  # 4. OpenRouter Chat Model (Fallback 3 - OpenRouter Free)
   - model_name: legal-core-model
     litellm_params:
       model: openrouter/google/gemma-4-26b-a4b-it:free
