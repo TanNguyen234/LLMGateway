@@ -51,8 +51,8 @@ model_list:
 
 router_settings:
   routing_strategy: "simple-shuffle"
-  allowed_fails: 1
-  cooldown_time: 60           # Cooldown failed provider for 60 seconds
+  allowed_fails: 3
+  cooldown_time: 5           # Cooldown failed provider for 5 seconds
   num_retries: 3              # Retry before failing over
   optional_pre_call_checks:
     - enforce_model_rate_limits
@@ -62,5 +62,6 @@ litellm_settings:
   success_callback: ["langfuse", "prometheus"]
   failure_callback: ["langfuse"]
   cache: true
+  drop_params: true
   cache_params:
     type: "local"                             # In-memory caching (no external Redis required)
