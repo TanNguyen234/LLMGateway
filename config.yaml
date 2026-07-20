@@ -59,8 +59,8 @@ router_settings:
 
 litellm_settings:
   master_key: "os.environ/LITELLM_MASTER_KEY" # Layer 1 Security
-  success_callback: ["langfuse", "prometheus"]
-  failure_callback: ["langfuse"]
+  # success_callback: ["langfuse", "prometheus"]
+  # failure_callback: ["langfuse"]
   cache: true
   drop_params: true
   cache_params:
